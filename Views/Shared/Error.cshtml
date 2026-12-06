@@ -1,0 +1,9 @@
+@model ErrorViewModel
+@{ ViewData["Title"] = "Қате"; }
+<section class="error-page">
+    <div class="eyebrow"><i></i> ҚЫЗМЕТ УАҚЫТША ҚОЛЖЕТІМСІЗ</div>
+    <h1>Қате <em>орын алды.</em></h1>
+    <p>Сұрауды өңдеу кезінде қате шықты. Кейінірек қайталап көріңіз.</p>
+    @if (Model.ShowRequestId) { <p>Сұрау нөмірі: <code>@Model.RequestId</code></p> }
+    <a class="button primary" asp-controller="Home" asp-action="Index">Басты бетке қайту</a>
+</section>

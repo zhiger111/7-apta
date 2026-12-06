@@ -1,0 +1,14 @@
+@model StudentEditViewModel
+@{ var isNew = string.IsNullOrEmpty(Model.Id); ViewData["Title"] = isNew ? "Студент қосу" : "Профильді өзгерту"; }
+<section class="page-head"><div class="eyebrow"><i></i> ADMINISTRATION</div><h1>@(isNew ? "Студент қосу." : "Профильді өзгерту.")</h1><p>Студент ақпараты мен профиль суретін толтырыңыз.</p></section>
+<form asp-action="@(isNew ? "Create" : "Edit")" method="post" enctype="multipart/form-data" class="editor-form">
+<div asp-validation-summary="ModelOnly" class="validation"></div><input asp-for="Id" type="hidden"/><input asp-for="ExistingPhotoPath" type="hidden"/>
+<label asp-for="FirstName">Аты</label><input asp-for="FirstName"/><span asp-validation-for="FirstName"></span>
+<label asp-for="LastName">Тегі</label><input asp-for="LastName"/><span asp-validation-for="LastName"></span>
+<label asp-for="Email">Email</label><input asp-for="Email" autocomplete="email" readonly="@(isNew ? null : "readonly")"/><span asp-validation-for="Email"></span>
+<label asp-for="Specialty">Мамандығы</label><input asp-for="Specialty"/><span asp-validation-for="Specialty"></span>
+@if(isNew){<label asp-for="Password">Бастапқы құпиясөз</label><input asp-for="Password" autocomplete="new-password"/><span asp-validation-for="Password"></span>}
+<label asp-for="Photo">Профиль суреті (JPEG немесе PNG, 5 МБ дейін)</label><input asp-for="Photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"/><span asp-validation-for="Photo"></span>
+@if(!string.IsNullOrEmpty(Model.ExistingPhotoPath)){<img class="avatar-preview" src="@Model.ExistingPhotoPath" alt="Қазіргі профиль суреті"/>}
+<div class="form-actions"><button class="button">@(isNew ? "Студентті сақтау" : "Өзгерістерді сақтау")</button><a class="button secondary" asp-action="Index">Бас тарту</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }

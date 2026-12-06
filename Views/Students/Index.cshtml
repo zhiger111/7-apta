@@ -1,0 +1,13 @@
+@model StudentListViewModel
+@{ ViewData["Title"]="Студенттер"; }
+<section class="page-head"><div class="eyebrow"><i></i> ORTA COMMUNITY</div><h1>Біздің <em>студенттер.</em></h1><p>Білім жолын бірге бастаған қауымдастық.</p></section>
+<div class="table-wrap">
+<div class="table-title"><span>ҚАУЫМДАСТЫҚ МҮШЕЛЕРІ</span><b>@Model.TotalCount.ToString("00")</b></div>
+<form asp-action="Index" method="get" class="search-form"><label for="search">Аты немесе мамандығы</label><input id="search" name="search" value="@Model.Search" placeholder="Мысалы, Computer Science"/><button class="button">Іздеу</button>@if(!string.IsNullOrEmpty(Model.Search)){<a asp-action="Index" class="button secondary">Тазарту</a>}</form>
+@if(User.IsInRole("Admin")){<p><a class="button" asp-action="Create">+ Студент қосу</a></p>}
+<div class="table-scroll"><table><thead><tr><th>№</th><th>СТУДЕНТ</th><th>EMAIL</th><th>МАМАНДЫҚ</th>@if(User.IsInRole("Admin")){<th>ӘРЕКЕТ</th>}</tr></thead><tbody>
+@for(var i=0;i<Model.Students.Count;i++){var student=Model.Students[i];<tr><td class="muted">@(((((Model.Page-1)*Model.PageSize)+i+1).ToString("00")))</td><td><div class="student-cell">@if(!string.IsNullOrEmpty(student.PhotoPath)){<img class="avatar" src="@student.PhotoPath" alt="@student.FirstName @student.LastName"/>}else{<span class="avatar initials">@student.FirstName.FirstOrDefault()@student.LastName.FirstOrDefault()</span>}<strong>@student.FirstName @student.LastName</strong></div></td><td>@student.Email</td><td>@(string.IsNullOrWhiteSpace(student.Specialty)?"—":student.Specialty)</td>@if(User.IsInRole("Admin")){<td class="actions"><a asp-action="Edit" asp-route-id="@student.Id">Өзгерту</a><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@student.Id"/><button class="delete-button" onclick="return confirm('Студентті жою керек пе?')">Жою</button></form></td>}</tr>}
+@if(Model.Students.Count==0){<tr><td colspan="5" class="empty">Іздеу бойынша студент табылмады.</td></tr>}
+</tbody></table></div>
+@if(Model.TotalPages>1){<nav class="pagination" aria-label="Беттер">@for(var p=1;p<=Model.TotalPages;p++){<a class="@(p==Model.Page?"active":"")" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@p">@p</a>}</nav>}
+</div>

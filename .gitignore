@@ -1,0 +1,14 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.env
+publish/
+artifacts/
+wwwroot/uploads/
+*.user
+*.suo
+TestResults/
+.DS_Store
